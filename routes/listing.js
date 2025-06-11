@@ -96,5 +96,4 @@ router.get("/:id/edit",
 //     isOwner,
 //     wrapAsync(ListingController.destroyListing));
 
-
     module.exports = router;

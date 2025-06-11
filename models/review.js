@@ -14,8 +14,8 @@ const reviewSchema = new Schema({
 
     },
     author:{
-        type:Date,
-        default: Date.now(),
+        type: Schema.Types.ObjectId,
+        ref: "User",
     },
 });
 // ONE TO MANY >1 listing has many listings> go to listing.js
