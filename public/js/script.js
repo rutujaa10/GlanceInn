@@ -1,3 +1,4 @@
+
 /**
  * Form validation handler using Bootstrap's validation styles
  * This script handles form validation and provides user feedback

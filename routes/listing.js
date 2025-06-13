@@ -8,6 +8,8 @@ const multer = require("multer");
 const {storage} = require("../cloudConfig.js");
 const upload = multer({storage});
 
+router.get("/search", wrapAsync(ListingController.search));
+
 router    
   .route("/")
   .get(wrapAsync(ListingController.index))

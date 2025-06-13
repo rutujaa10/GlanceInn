@@ -10,14 +10,21 @@
     margin-right: 2rem;
     margin-top: 2rem;
     opacity: 0.7;
+    text-decoration: none;
+    color: inherit;
   }
   
   .filter:hover{
     opacity: 1;
     cursor: pointer;
   }
+  .filter.active {
+    opacity: 1;
+    color: #fe424d;
+  }
   .filter p{
     font-size: 0.8rem;
+    margin: 0;
   }
   .tax-info{
     display: none;
@@ -34,50 +41,50 @@
 </style>
     <!-- <h2> All Listings</h2> -->
     <div id="filters">
-      <div class="filter">
+      <a href="/listings?category=trending" class="filter <%= locals.category === 'trending' ? 'active' : '' %>">
        <div> <i class="fa-solid fa-fire"></i></div>
         <p>Trending</p>
-      </div>
-      <div class="filter">
+      </a>
+      <a href="/listings?category=rooms" class="filter <%= locals.category === 'rooms' ? 'active' : '' %>">
        <div> <i class="fa-solid fa-bed"></i></div>
         <p>Rooms</p>
-      </div>
-       <div class="filter">
+      </a>
+       <a href="/listings?category=iconic-cities" class="filter <%= locals.category === 'iconic-cities' ? 'active' : '' %>">
        <div> <i class="fa-solid fa-mountain-city"></i></div>
-        <p>Iconic cities</p>
-      </div>
-      <div class="filter">
+        <p>Iconic Cities</p>
+      </a>
+      <a href="/listings?category=mountains" class="filter <%= locals.category === 'mountains' ? 'active' : '' %>">
        <div> <i class="fa-solid fa-mountain"></i></div>
-        <p>Moutains</p>
-      </div>
-      <div class="filter">
+        <p>Mountains</p>
+      </a>
+      <a href="/listings?category=castle" class="filter <%= locals.category === 'castle' ? 'active' : '' %>">
        <div> <i class="fa-solid fa-fort-awesome"></i></div>
         <p>Castle</p>
-      </div>
-      <div class="filter">
+      </a>
+      <a href="/listings?category=pools" class="filter <%= locals.category === 'pools' ? 'active' : '' %>">
        <div> <i class="fa-solid fa-person-swimming"></i></div>
         <p>Pools</p>
-      </div>
-      <div class="filter">
+      </a>
+      <a href="/listings?category=camping" class="filter <%= locals.category === 'camping' ? 'active' : '' %>">
        <div> <i class="fa-solid fa-campground"></i></div>
-        <p>camping</p>
-      </div>
-      <div class="filter">
+        <p>Camping</p>
+      </a>
+      <a href="/listings?category=farms" class="filter <%= locals.category === 'farms' ? 'active' : '' %>">
        <div> <i class="fa-solid fa-cow"></i></div>
-        <p>farms</p>
-      </div>
-      <div class="filter">
+        <p>Farms</p>
+      </a>
+      <a href="/listings?category=beachfront" class="filter <%= locals.category === 'beachfront' ? 'active' : '' %>">
        <div> <i class="fa-solid fa-umbrella-beach"></i></div>
-        <p>beachfront</p>
-      </div>
-      <div class="filter">
+        <p>Beachfront</p>
+      </a>
+      <a href="/listings?category=domes" class="filter <%= locals.category === 'domes' ? 'active' : '' %>">
        <div> <i class="fa-solid fa-igloo"></i></div>
         <p>Domes</p>
-      </div>
-      <div class="filter">
+      </a>
+      <a href="/listings?category=boats" class="filter <%= locals.category === 'boats' ? 'active' : '' %>">
        <div> <i class="fa-solid fa-ship"></i></div>
         <p>Boats</p>
-      </div>
+      </a>
      <div class="tax-toggle">
       <div class="form-check-reverse form-switch">
   <input class="form-check-input" 
@@ -129,4 +136,3 @@
 
       })
       </script>
-

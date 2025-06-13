@@ -4,9 +4,37 @@ const mapToken = process.env.MAP_TOKEN;
 const geocodingClient = mbxgeocoding({ accessToken : mapToken });
 
 module.exports.index = async (req,res) => {
-   const allListings = await Listing.find({});
-   res.render("listings/index.ejs", { allListings });
+   const { category } = req.query;
+   let query = {};
+   
+   if (category) {
+       // Use case-insensitive regex for category matching
+       query.category = new RegExp(`^${category}$`, 'i');
+   }
+   
+   const allListings = await Listing.find(query);
+   res.render("listings/index.ejs", { allListings, category });
 };
+
+module.exports.search = async (req, res) => {
+    const { searchQuery } = req.query;
+    if (!searchQuery) {
+        return res.redirect("/listings");
+    }
+    
+    const searchRegex = new RegExp(searchQuery, 'i');
+    const allListings = await Listing.find({
+        $or: [
+            { title: searchRegex },
+            { description: searchRegex },
+            { location: searchRegex },
+            { country: searchRegex }
+        ]
+    });
+    
+    res.render("listings/index.ejs", { allListings });
+};
+
 module.exports.RenderNewForm=(req,res)=>{
    res.render("listings/new.ejs");
 }
@@ -92,6 +120,26 @@ module.exports.updateListing = async (req, res) => {
         throw new ExpressError(400, "send valid data for listing");
     }
     let { id } = req.params;  
+    
+    // Normalize the category
+    const categoryMap = {
+        'trending': 'Trending',
+        'rooms': 'Rooms',
+        'iconic-cities': 'Iconic-Cities',
+        'mountains': 'Mountains',
+        'castle': 'Castle',
+        'pools': 'Pools',
+        'camping': 'Camping',
+        'farms': 'Farms',
+        'beachfront': 'Beachfront',
+        'domes': 'Domes',
+        'boats': 'Boats'
+    };
+    
+    if (req.body.listing.category) {
+        req.body.listing.category = categoryMap[req.body.listing.category.toLowerCase()] || req.body.listing.category;
+    }
+    
     let listing = await Listing.findByIdAndUpdate(id, {...req.body.listing});
     
     if(typeof req.file !== "undefined") {
@@ -102,9 +150,8 @@ module.exports.updateListing = async (req, res) => {
     }
 
     req.flash("success","listing updated");
-    // console.log(req.body);
     res.redirect(`/listings/${id}`);
-  }
+};
 
 module.exports.destroyListing = async (req, res) => {
     let { id } = req.params;
