@@ -1,33 +1,19 @@
 const mongoose = require("mongoose");
-const reviews = require("./review");
 const Schema = mongoose.Schema;
-const Review=require("./review.js");
+const Review = require("./review.js");
+
 const listingSchema = new Schema({
   title: {
     type: String,
     required: true,
   },
-  description:{
-      type: String,
-      required:true,
+  description: {
+    type: String,
+    required: true,
   },
   image: {
     url: String,
     filename: String,
-
-  //   filename: { 
-  //     type: String, 
-  //     default: "hello.jpg" 
-  // },
-  // url:{ 
-  //     type: String, 
-  //     default: "https://images.unsplash.com/photo-1625505826533-5c80aca7d157?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fGdvYXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60",
-  //     set: (v) => 
-  //       // ternary
-  //         v === "" 
-  //             ? "https://images.unsplash.com/photo-1625505826533-5c80aca7d157?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fGdvYXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60" 
-  //             : v,
-  // },
   },
   price: Number,
   location: String,
@@ -35,35 +21,57 @@ const listingSchema = new Schema({
   category: {
     type: String,
     required: true,
-    enum: ['trending', 'rooms', 'iconic-cities', 'mountains', 'castle', 'pools', 'camping', 'farms', 'beachfront', 'domes', 'boats']
+    enum: [
+      'rooms',
+      'iconic-cities',
+      'mountains',
+      'castle',
+      'boats',
+      'ski-in-out',
+      'apartment',
+      'new',
+      'woodlands',
+      'lake',
+      'amazing-pools',
+      'cabins',
+      'camping',
+      'farm',
+      'arctic',
+      'beach',
+      'countryside',
+      'bed-and-breakfasts',
+      'campsite',
+      'historical-homes'
+    ]
   },
-  reviews:[
+  reviews: [
     {
-      type:Schema.Types.ObjectId,
-      ref:"Review",
-    },
-    // created reviews form inside show.ejs
-
+      type: Schema.Types.ObjectId,
+      ref: "Review",
+    }
   ],
   owner: {
-    type:Schema.Types.ObjectId,
-    ref:"User",
+    type: Schema.Types.ObjectId,
+    ref: "User",
   },
   geometry: {
     type: {
-      type: String, // Don't do `{ location: { type: String } }`
-      enum: ['Point'], // 'location.type' must be 'Point'
-      required: true
+      type: String,
+      enum: ['Point'], // must be 'Point'
+      required: true,
     },
     coordinates: {
       type: [Number],
-      required: true
+      required: true,
     }
-  }
+  },
+  amenities: [{ type: String }]
 });
-listingSchema.post("findOneAndDelete",async(listing) => {
-  if (listing){
-    await Review.deleteMany({_id: { $in: listing.reviews } });
+
+// Delete associated reviews when a listing is deleted
+listingSchema.post("findOneAndDelete", async (listing) => {
+  if (listing) {
+    await Review.deleteMany({ _id: { $in: listing.reviews } });
   }
 });
 

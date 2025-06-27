@@ -9,35 +9,34 @@ module.exports.listingSchema = Joi.object({
         country: Joi.string().required(),
         price: Joi.number().required().min(0),
         category: Joi.string().valid(
-            'trending',
             'rooms',
             'iconic-cities',
             'mountains',
             'castle',
-            'pools',
+            'boats',
+            'ski-in-out',
+            'apartment',
+            'luxury',
+            'woodlands',
+            'lake',
+            'amazing-pools',
+            'cabins',
             'camping',
-            'farms',
-            'beachfront',
-            'domes',
-            'boats'
+            'farm',
+            'arctic',
+            'beach',
+            'countryside',
+            'bed-and-breakfasts',
+            'campsite',
+            'historical-homes'
         ).required(),
         image: Joi.object({
             url: Joi.string().allow("", null),
             filename: Joi.string().allow("", null)
-        }).allow(null, "")
+        }).allow(null, ""),
+        amenities: Joi.array().items(Joi.string().allow('').max(100)).optional(),
     }).required()
 });
-
-// module.exports.listingSchema = Joi.object({
-//     listing : Joi.object({
-//         title : Joi.string().required(),
-//         description: Joi.string().required(),
-//         location : Joi.string().required(),
-//         country : Joi.string().required(),
-//         price : Joi.number().required().min(0),
-//          image:Joi.string().allow("", null),
-//     }).required()
-// });
 
 module.exports.reviewSchema = Joi.object({
     review: Joi.object({

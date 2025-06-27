@@ -68,19 +68,94 @@
             <label class="form-label" for="category">Category</label>
             <select class="form-select" id="category" name="listing[category]" required>
               <option value="">Select a category</option>
-              <option value="trending">Trending</option>
               <option value="rooms">Rooms</option>
               <option value="iconic-cities">Iconic Cities</option>
               <option value="mountains">Mountains</option>
-              <option value="castle">Castle</option>
-              <option value="pools">Pools</option>
+              <option value="castle">Castles</option>
+              <option value="boats">Boat</option>
+              <option value="apartment">Apartment</option>
+              <option value="cabins">Cabins</option>
               <option value="camping">Camping</option>
-              <option value="farms">Farms</option>
-              <option value="beachfront">Beachfront</option>
-              <option value="domes">Domes</option>
-              <option value="boats">Boats</option>
+              <option value="farm">Farm</option>
+              <option value="beach">Beach</option>
+              <option value="countryside">Countryside</option>
+              <option value="bed-and-breakfasts">Bed & Breakfasts</option>
+              <option value="historical-homes">Historical Homes</option>
             </select>
             <div class="invalid-feedback">Please select a category</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">What this place offers</label>
+            <div>
+              <h5>Bathroom</h5>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Hair dryer" id="amenityHairDryer"><label class="form-check-label" for="amenityHairDryer">Hair dryer</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Cleaning products" id="amenityCleaningProducts"><label class="form-check-label" for="amenityCleaningProducts">Cleaning products</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Shampoo" id="amenityShampoo"><label class="form-check-label" for="amenityShampoo">Shampoo</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Biotique body soap" id="amenityBiotiqueBodySoap"><label class="form-check-label" for="amenityBiotiqueBodySoap">Biotique body soap</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Hot water" id="amenityHotWater"><label class="form-check-label" for="amenityHotWater">Hot water</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Shower gel" id="amenityShowerGel"><label class="form-check-label" for="amenityShowerGel">Shower gel</label></div>
+              <h5>Bedroom and Laundry</h5>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Washing machine" id="amenityWashingMachine"><label class="form-check-label" for="amenityWashingMachine">Washing machine</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Iron" id="amenityIron"><label class="form-check-label" for="amenityIron">Iron</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Clothes drying rack" id="amenityClothesDryingRack"><label class="form-check-label" for="amenityClothesDryingRack">Clothes drying rack</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Wardrobe" id="amenityWardrobe"><label class="form-check-label" for="amenityWardrobe">Wardrobe</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Chest of drawers" id="amenityChestOfDrawers"><label class="form-check-label" for="amenityChestOfDrawers">Chest of drawers</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Extra linens" id="amenityExtraLinens"><label class="form-check-label" for="amenityExtraLinens">Extra linens</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Hangers" id="amenityHangers"><label class="form-check-label" for="amenityHangers">Hangers</label></div>
+              <h5>Entertainment</h5>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="TV" id="amenityTV"><label class="form-check-label" for="amenityTV">TV</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Sound system (Bluetooth & AUX)" id="amenitySoundSystem"><label class="form-check-label" for="amenitySoundSystem">Sound system (Bluetooth & AUX)</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Ping pong table" id="amenityPingPong"><label class="form-check-label" for="amenityPingPong">Ping pong table</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Pool table" id="amenityPoolTable"><label class="form-check-label" for="amenityPoolTable">Pool table</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Life-size games" id="amenityLifeSizeGames"><label class="form-check-label" for="amenityLifeSizeGames">Life-size games</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Exercise equipment" id="amenityExerciseEquipment"><label class="form-check-label" for="amenityExerciseEquipment">Exercise equipment</label></div>
+              <h5>Family</h5>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Board games" id="amenityBoardGames"><label class="form-check-label" for="amenityBoardGames">Board games</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Children's books and toys" id="amenityChildrensBooksToys"><label class="form-check-label" for="amenityChildrensBooksToys">Children's books and toys</label></div>
+              <h5>Heating and Cooling</h5>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Air conditioning" id="amenityAirConditioning"><label class="form-check-label" for="amenityAirConditioning">Air conditioning</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Ceiling fan" id="amenityCeilingFan"><label class="form-check-label" for="amenityCeilingFan">Ceiling fan</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Heater" id="amenityHeater"><label class="form-check-label" for="amenityHeater">Heater</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Indoor fireplace" id="amenityIndoorFireplace"><label class="form-check-label" for="amenityIndoorFireplace">Indoor fireplace</label></div>
+              <h5>Home Safety</h5>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Smoke alarm" id="amenitySmokeAlarm"><label class="form-check-label" for="amenitySmokeAlarm">Smoke alarm</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Fire extinguisher" id="amenityFireExtinguisher"><label class="form-check-label" for="amenityFireExtinguisher">Fire extinguisher</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="First aid kit" id="amenityFirstAidKit"><label class="form-check-label" for="amenityFirstAidKit">First aid kit</label></div>
+              <h5>Internet and Office</h5>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Wifi" id="amenityWifi"><label class="form-check-label" for="amenityWifi">Wifi</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Dedicated workspace" id="amenityDedicatedWorkspace"><label class="form-check-label" for="amenityDedicatedWorkspace">Dedicated workspace</label></div>
+              <h5>Kitchen and Dining</h5>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Space for cooking" id="amenitySpaceForCooking"><label class="form-check-label" for="amenitySpaceForCooking">Space for cooking</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Whirlpool refrigerator" id="amenityWhirlpoolRefrigerator"><label class="form-check-label" for="amenityWhirlpoolRefrigerator">Whirlpool refrigerator</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Mini fridge" id="amenityMiniFridge"><label class="form-check-label" for="amenityMiniFridge">Mini fridge</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Freezer" id="amenityFreezer"><label class="form-check-label" for="amenityFreezer">Freezer</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Microwave" id="amenityMicrowave"><label class="form-check-label" for="amenityMicrowave">Microwave</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Dishes and cutlery" id="amenityDishesAndCutlery"><label class="form-check-label" for="amenityDishesAndCutlery">Dishes and cutlery</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Kettle" id="amenityKettle"><label class="form-check-label" for="amenityKettle">Kettle</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Wine glasses" id="amenityWineGlasses"><label class="form-check-label" for="amenityWineGlasses">Wine glasses</label></div>
+              <h5>Location Features</h5>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Lake access" id="amenityLakeAccess"><label class="form-check-label" for="amenityLakeAccess">Lake access</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Launderette nearby" id="amenityLaunderetteNearby"><label class="form-check-label" for="amenityLaunderetteNearby">Launderette nearby</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Scenic views" id="amenityScenicViews"><label class="form-check-label" for="amenityScenicViews">Scenic views</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Peaceful neighborhood" id="amenityPeacefulNeighborhood"><label class="form-check-label" for="amenityPeacefulNeighborhood">Peaceful neighborhood</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Close to local attractions" id="amenityCloseToLocalAttractions"><label class="form-check-label" for="amenityCloseToLocalAttractions">Close to local attractions</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Easy transport access" id="amenityEasyTransportAccess"><label class="form-check-label" for="amenityEasyTransportAccess">Easy transport access</label></div>
+              <h5>Outdoor</h5>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Shared back garden (grassy area)" id="amenitySharedBackGarden"><label class="form-check-label" for="amenitySharedBackGarden">Shared back garden (grassy area)</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Outdoor dining area" id="amenityOutdoorDiningArea"><label class="form-check-label" for="amenityOutdoorDiningArea">Outdoor dining area</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="BBQ grill" id="amenityBBQGrill"><label class="form-check-label" for="amenityBBQGrill">BBQ grill</label></div>
+              <h5>Parking and Facilities</h5>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Free parking on premises" id="amenityFreeParking"><label class="form-check-label" for="amenityFreeParking">Free parking on premises</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Pool" id="amenityPool"><label class="form-check-label" for="amenityPool">Pool</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="EV charger – Level 1 (110 volts, 3–5 miles per hour charging)" id="amenityEVCharger"><label class="form-check-label" for="amenityEVCharger">EV charger – Level 1 (110 volts, 3–5 miles per hour charging)</label></div>
+              <h5>Services</h5>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Luggage drop-off allowed" id="amenityLuggageDropOff"><label class="form-check-label" for="amenityLuggageDropOff">Luggage drop-off allowed</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Self check-in (Keypad entry)" id="amenitySelfCheckIn"><label class="form-check-label" for="amenitySelfCheckIn">Self check-in (Keypad entry)</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Housekeeping" id="amenityHousekeeping"><label class="form-check-label" for="amenityHousekeeping">Housekeeping</label></div>
+              <h5>Other amenities</h5>
+              <textarea class="form-control mb-2" name="listing[otherAmenities]" id="otherAmenities" placeholder="Add any other amenities here, separated by commas"></textarea>
+            </div>
           </div>
 
           <button class="btn btn-dark">Add Listing</button>

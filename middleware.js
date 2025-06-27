@@ -33,6 +33,21 @@ module.exports.validateListing = (req, res, next) => {
     // Create a copy of the request body to modify
     let listingData = { ...req.body.listing };
     
+    // Merge otherAmenities into amenities if present
+    if (listingData.otherAmenities) {
+        // Ensure amenities is an array
+        if (!Array.isArray(listingData.amenities)) {
+            listingData.amenities = listingData.amenities ? [listingData.amenities] : [];
+        }
+        // Split otherAmenities by newlines or commas, trim, and filter out empty strings
+        let otherAmenitiesArr = listingData.otherAmenities
+            .split(/\n|,/)
+            .map(a => a.trim())
+            .filter(a => a.length > 0);
+        listingData.amenities = [...listingData.amenities, ...otherAmenitiesArr];
+        delete listingData.otherAmenities;
+    }
+    
     // If there's a file upload, add it to the validation data
     if (req.file) {
         listingData.image = {
@@ -59,6 +74,8 @@ module.exports.validateListing = (req, res, next) => {
         let errMsg = error.details.map((el) => el.message).join(",");
         throw new ExpressError(400, errMsg);
     } else {
+        // Overwrite req.body.listing with the merged/cleaned data for downstream use
+        req.body.listing = listingData;
         next();
     }
 };

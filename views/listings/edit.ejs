@@ -75,19 +75,118 @@
         <label class="form-label" for="category">Category</label>
         <select class="form-select" id="category" name="listing[category]" required>
           <option value="">Select a category</option>
-          <option value="trending" <%= listing.category === 'trending' ? 'selected' : '' %>>Trending</option>
           <option value="rooms" <%= listing.category === 'rooms' ? 'selected' : '' %>>Rooms</option>
           <option value="iconic-cities" <%= listing.category === 'iconic-cities' ? 'selected' : '' %>>Iconic Cities</option>
           <option value="mountains" <%= listing.category === 'mountains' ? 'selected' : '' %>>Mountains</option>
-          <option value="castle" <%= listing.category === 'castle' ? 'selected' : '' %>>Castle</option>
-          <option value="pools" <%= listing.category === 'pools' ? 'selected' : '' %>>Pools</option>
+          <option value="castle" <%= listing.category === 'castle' ? 'selected' : '' %>>Castles</option>
+          <option value="boats" <%= listing.category === 'boats' ? 'selected' : '' %>>Boat</option>
+          <option value="ski-in-out" <%= listing.category === 'ski-in-out' ? 'selected' : '' %>>Ski-in/out</option>
+          <option value="apartment" <%= listing.category === 'apartment' ? 'selected' : '' %>>Apartment</option>
+          <option value="new" <%= listing.category === 'new' ? 'selected' : '' %>>New</option>
+          <option value="woodlands" <%= listing.category === 'woodlands' ? 'selected' : '' %>>Woodlands</option>
+          <option value="lake" <%= listing.category === 'lake' ? 'selected' : '' %>>Lake</option>
+          <option value="amazing-pools" <%= listing.category === 'amazing-pools' ? 'selected' : '' %>>Amazing Pools</option>
+          <option value="cabins" <%= listing.category === 'cabins' ? 'selected' : '' %>>Cabins</option>
           <option value="camping" <%= listing.category === 'camping' ? 'selected' : '' %>>Camping</option>
-          <option value="farms" <%= listing.category === 'farms' ? 'selected' : '' %>>Farms</option>
-          <option value="beachfront" <%= listing.category === 'beachfront' ? 'selected' : '' %>>Beachfront</option>
-          <option value="domes" <%= listing.category === 'domes' ? 'selected' : '' %>>Domes</option>
-          <option value="boats" <%= listing.category === 'boats' ? 'selected' : '' %>>Boats</option>
+          <option value="farm" <%= listing.category === 'farm' ? 'selected' : '' %>>Farm</option>
+          <option value="arctic" <%= listing.category === 'arctic' ? 'selected' : '' %>>Arctic</option>
+          <option value="beach" <%= listing.category === 'beach' ? 'selected' : '' %>>Beach</option>
+          <option value="countryside" <%= listing.category === 'countryside' ? 'selected' : '' %>>Countryside</option>
+          <option value="bed-and-breakfasts" <%= listing.category === 'bed-and-breakfasts' ? 'selected' : '' %>>Bed & Breakfasts</option>
+          <option value="campsite" <%= listing.category === 'campsite' ? 'selected' : '' %>>Campsite</option>
+          <option value="historical-homes" <%= listing.category === 'historical-homes' ? 'selected' : '' %>>Historical Homes</option>
         </select>
         <div class="invalid-feedback">Please select a category</div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">What this place offers</label>
+        <div>
+            <h5>Bathroom</h5>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Hair dryer" id="amenityHairDryer" <%= listing.amenities && listing.amenities.includes('Hair dryer') ? 'checked' : '' %>><label class="form-check-label" for="amenityHairDryer">Hair dryer</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Cleaning products" id="amenityCleaningProducts" <%= listing.amenities && listing.amenities.includes('Cleaning products') ? 'checked' : '' %>><label class="form-check-label" for="amenityCleaningProducts">Cleaning products</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Shampoo" id="amenityShampoo" <%= listing.amenities && listing.amenities.includes('Shampoo') ? 'checked' : '' %>><label class="form-check-label" for="amenityShampoo">Shampoo</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Biotique body soap" id="amenityBiotiqueBodySoap" <%= listing.amenities && listing.amenities.includes('Biotique body soap') ? 'checked' : '' %>><label class="form-check-label" for="amenityBiotiqueBodySoap">Biotique body soap</label></div>
+            <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Hot water" id="amenityHotWater" <%= listing.amenities && listing.amenities.includes('Hot water') ? 'checked' : '' %>><label class="form-check-label" for="amenityHotWater">Hot water</label></div>
+            <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Shower gel" id="amenityShowerGel" <%= listing.amenities && listing.amenities.includes('Shower gel') ? 'checked' : '' %>><label class="form-check-label" for="amenityShowerGel">Shower gel</label></div>
+          <h5>Bedroom and Laundry</h5>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Washing machine" id="amenityWashingMachine" <%= listing.amenities && listing.amenities.includes('Washing machine') ? 'checked' : '' %>><label class="form-check-label" for="amenityWashingMachine">Washing machine</label></div>
+            <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Iron" id="amenityIron" <%= listing.amenities && listing.amenities.includes('Iron') ? 'checked' : '' %>><label class="form-check-label" for="amenityIron">Iron</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Clothes drying rack" id="amenityClothesDryingRack" <%= listing.amenities && listing.amenities.includes('Clothes drying rack') ? 'checked' : '' %>><label class="form-check-label" for="amenityClothesDryingRack">Clothes drying rack</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Wardrobe" id="amenityWardrobe" <%= listing.amenities && listing.amenities.includes('Wardrobe') ? 'checked' : '' %>><label class="form-check-label" for="amenityWardrobe">Wardrobe</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Chest of drawers" id="amenityChestOfDrawers" <%= listing.amenities && listing.amenities.includes('Chest of drawers') ? 'checked' : '' %>><label class="form-check-label" for="amenityChestOfDrawers">Chest of drawers</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Extra linens" id="amenityExtraLinens" <%= listing.amenities && listing.amenities.includes('Extra linens') ? 'checked' : '' %>><label class="form-check-label" for="amenityExtraLinens">Extra linens</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Hangers" id="amenityHangers" <%= listing.amenities && listing.amenities.includes('Hangers') ? 'checked' : '' %>><label class="form-check-label" for="amenityHangers">Hangers</label></div>
+            <h5>Entertainment</h5>
+            <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="TV" id="amenityTV" <%= listing.amenities && listing.amenities.includes('TV') ? 'checked' : '' %>><label class="form-check-label" for="amenityTV">TV</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Sound system (Bluetooth & AUX)" id="amenitySoundSystem" <%= listing.amenities && listing.amenities.includes('Sound system (Bluetooth & AUX)') ? 'checked' : '' %>><label class="form-check-label" for="amenitySoundSystem">Sound system (Bluetooth & AUX)</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Ping pong table" id="amenityPingPong" <%= listing.amenities && listing.amenities.includes('Ping pong table') ? 'checked' : '' %>><label class="form-check-label" for="amenityPingPong">Ping pong table</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Pool table" id="amenityPoolTable" <%= listing.amenities && listing.amenities.includes('Pool table') ? 'checked' : '' %>><label class="form-check-label" for="amenityPoolTable">Pool table</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Life-size games" id="amenityLifeSizeGames" <%= listing.amenities && listing.amenities.includes('Life-size games') ? 'checked' : '' %>><label class="form-check-label" for="amenityLifeSizeGames">Life-size games</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Exercise equipment" id="amenityExerciseEquipment" <%= listing.amenities && listing.amenities.includes('Exercise equipment') ? 'checked' : '' %>><label class="form-check-label" for="amenityExerciseEquipment">Exercise equipment</label></div>
+            <h5>Family</h5>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Board games" id="amenityBoardGames" <%= listing.amenities && listing.amenities.includes('Board games') ? 'checked' : '' %>><label class="form-check-label" for="amenityBoardGames">Board games</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Children's books and toys" id="amenityChildrensBooksToys" <%= listing.amenities && listing.amenities.includes("Children's books and toys") ? 'checked' : '' %>><label class="form-check-label" for="amenityChildrensBooksToys">Children's books and toys</label></div>
+          <h5>Heating and Cooling</h5>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Air conditioning" id="amenityAirConditioning" <%= listing.amenities && listing.amenities.includes('Air conditioning') ? 'checked' : '' %>><label class="form-check-label" for="amenityAirConditioning">Air conditioning</label></div>
+            <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Ceiling fan" id="amenityCeilingFan" <%= listing.amenities && listing.amenities.includes('Ceiling fan') ? 'checked' : '' %>><label class="form-check-label" for="amenityCeilingFan">Ceiling fan</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Heater" id="amenityHeater" <%= listing.amenities && listing.amenities.includes('Heater') ? 'checked' : '' %>><label class="form-check-label" for="amenityHeater">Heater</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Indoor fireplace" id="amenityIndoorFireplace" <%= listing.amenities && listing.amenities.includes('Indoor fireplace') ? 'checked' : '' %>><label class="form-check-label" for="amenityIndoorFireplace">Indoor fireplace</label></div>
+          <h5>Home Safety</h5>
+            <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Smoke alarm" id="amenitySmokeAlarm" <%= listing.amenities && listing.amenities.includes('Smoke alarm') ? 'checked' : '' %>><label class="form-check-label" for="amenitySmokeAlarm">Smoke alarm</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Fire extinguisher" id="amenityFireExtinguisher" <%= listing.amenities && listing.amenities.includes('Fire extinguisher') ? 'checked' : '' %>><label class="form-check-label" for="amenityFireExtinguisher">Fire extinguisher</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="First aid kit" id="amenityFirstAidKit" <%= listing.amenities && listing.amenities.includes('First aid kit') ? 'checked' : '' %>><label class="form-check-label" for="amenityFirstAidKit">First aid kit</label></div>
+          <h5>Internet and Office</h5>
+            <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Wifi" id="amenityWifi" <%= listing.amenities && listing.amenities.includes('Wifi') ? 'checked' : '' %>><label class="form-check-label" for="amenityWifi">Wifi</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Dedicated workspace" id="amenityDedicatedWorkspace" <%= listing.amenities && listing.amenities.includes('Dedicated workspace') ? 'checked' : '' %>><label class="form-check-label" for="amenityDedicatedWorkspace">Dedicated workspace</label></div>
+          <h5>Kitchen and Dining</h5>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Space for cooking" id="amenitySpaceForCooking" <%= listing.amenities && listing.amenities.includes('Space for cooking') ? 'checked' : '' %>><label class="form-check-label" for="amenitySpaceForCooking">Space for cooking</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Whirlpool refrigerator" id="amenityWhirlpoolRefrigerator" <%= listing.amenities && listing.amenities.includes('Whirlpool refrigerator') ? 'checked' : '' %>><label class="form-check-label" for="amenityWhirlpoolRefrigerator">Whirlpool refrigerator</label></div>
+            <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Mini fridge" id="amenityMiniFridge" <%= listing.amenities && listing.amenities.includes('Mini fridge') ? 'checked' : '' %>><label class="form-check-label" for="amenityMiniFridge">Mini fridge</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Freezer" id="amenityFreezer" <%= listing.amenities && listing.amenities.includes('Freezer') ? 'checked' : '' %>><label class="form-check-label" for="amenityFreezer">Freezer</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Microwave" id="amenityMicrowave" <%= listing.amenities && listing.amenities.includes('Microwave') ? 'checked' : '' %>><label class="form-check-label" for="amenityMicrowave">Microwave</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Dishes and cutlery" id="amenityDishesAndCutlery" <%= listing.amenities && listing.amenities.includes('Dishes and cutlery') ? 'checked' : '' %>><label class="form-check-label" for="amenityDishesAndCutlery">Dishes and cutlery</label></div>
+            <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Kettle" id="amenityKettle" <%= listing.amenities && listing.amenities.includes('Kettle') ? 'checked' : '' %>><label class="form-check-label" for="amenityKettle">Kettle</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Wine glasses" id="amenityWineGlasses" <%= listing.amenities && listing.amenities.includes('Wine glasses') ? 'checked' : '' %>><label class="form-check-label" for="amenityWineGlasses">Wine glasses</label></div>
+          <h5>Location Features</h5>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Lake access" id="amenityLakeAccess" <%= listing.amenities && listing.amenities.includes('Lake access') ? 'checked' : '' %>><label class="form-check-label" for="amenityLakeAccess">Lake access</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Launderette nearby" id="amenityLaunderetteNearby" <%= listing.amenities && listing.amenities.includes('Launderette nearby') ? 'checked' : '' %>><label class="form-check-label" for="amenityLaunderetteNearby">Launderette nearby</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Scenic views" id="amenityScenicViews" <%= listing.amenities && listing.amenities.includes('Scenic views') ? 'checked' : '' %>><label class="form-check-label" for="amenityScenicViews">Scenic views</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Peaceful neighborhood" id="amenityPeacefulNeighborhood" <%= listing.amenities && listing.amenities.includes('Peaceful neighborhood') ? 'checked' : '' %>><label class="form-check-label" for="amenityPeacefulNeighborhood">Peaceful neighborhood</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Close to local attractions" id="amenityCloseToLocalAttractions" <%= listing.amenities && listing.amenities.includes('Close to local attractions') ? 'checked' : '' %>><label class="form-check-label" for="amenityCloseToLocalAttractions">Close to local attractions</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Easy transport access" id="amenityEasyTransportAccess" <%= listing.amenities && listing.amenities.includes('Easy transport access') ? 'checked' : '' %>><label class="form-check-label" for="amenityEasyTransportAccess">Easy transport access</label></div>
+          <h5>Outdoor</h5>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Shared back garden (grassy area)" id="amenitySharedBackGarden" <%= listing.amenities && listing.amenities.includes('Shared back garden (grassy area)') ? 'checked' : '' %>><label class="form-check-label" for="amenitySharedBackGarden">Shared back garden (grassy area)</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Outdoor dining area" id="amenityOutdoorDiningArea" <%= listing.amenities && listing.amenities.includes('Outdoor dining area') ? 'checked' : '' %>><label class="form-check-label" for="amenityOutdoorDiningArea">Outdoor dining area</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="BBQ grill" id="amenityBBQGrill" <%= listing.amenities && listing.amenities.includes('BBQ grill') ? 'checked' : '' %>><label class="form-check-label" for="amenityBBQGrill">BBQ grill</label></div>
+          <h5>Parking and Facilities</h5>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Free parking on premises" id="amenityFreeParking" <%= listing.amenities && listing.amenities.includes('Free parking on premises') ? 'checked' : '' %>><label class="form-check-label" for="amenityFreeParking">Free parking on premises</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Pool" id="amenityPool" <%= listing.amenities && listing.amenities.includes('Pool') ? 'checked' : '' %>><label class="form-check-label" for="amenityPool">Pool</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="EV charger – Level 1 (110 volts, 3–5 miles per hour charging)" id="amenityEVCharger" <%= listing.amenities && listing.amenities.includes('EV charger – Level 1 (110 volts, 3–5 miles per hour charging)') ? 'checked' : '' %>><label class="form-check-label" for="amenityEVCharger">EV charger – Level 1 (110 volts, 3–5 miles per hour charging)</label></div>
+          <h5>Services</h5>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Luggage drop-off allowed" id="amenityLuggageDropOff" <%= listing.amenities && listing.amenities.includes('Luggage drop-off allowed') ? 'checked' : '' %>><label class="form-check-label" for="amenityLuggageDropOff">Luggage drop-off allowed</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Self check-in (Keypad entry)" id="amenitySelfCheckIn" <%= listing.amenities && listing.amenities.includes('Self check-in (Keypad entry)') ? 'checked' : '' %>><label class="form-check-label" for="amenitySelfCheckIn">Self check-in (Keypad entry)</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Housekeeping" id="amenityHousekeeping" <%= listing.amenities && listing.amenities.includes('Housekeeping') ? 'checked' : '' %>><label class="form-check-label" for="amenityHousekeeping">Housekeeping</label></div>
+          <h5>Other amenities</h5>
+          <% 
+            var mainAmenities = [
+              'Hair dryer','Cleaning products','Shampoo','Biotique body soap','Hot water','Shower gel',
+              'Washing machine','Iron','Clothes drying rack','Wardrobe','Chest of drawers','Extra linens','Hangers',
+              'TV','Sound system (Bluetooth & AUX)','Ping pong table','Pool table','Life-size games','Exercise equipment',
+              'Board games','Children\'s books and toys',
+              'Air conditioning','Ceiling fan','Heater','Indoor fireplace',
+              'Smoke alarm','Fire extinguisher','First aid kit',
+              'Wifi','Dedicated workspace',
+              'Space for cooking','Whirlpool refrigerator','Mini fridge','Freezer','Microwave','Dishes and cutlery','Kettle','Wine glasses',
+              'Lake access','Launderette nearby','Scenic views','Peaceful neighborhood','Close to local attractions','Easy transport access',
+              'Shared back garden (grassy area)','Outdoor dining area','BBQ grill',
+              'Free parking on premises','Pool','EV charger – Level 1 (110 volts, 3–5 miles per hour charging)',
+              'Luggage drop-off allowed','Self check-in (Keypad entry)','Housekeeping'
+            ];
+            var otherAmenities = (listing.amenities || []).filter(function(a) { return mainAmenities.indexOf(a) === -1; }).join(', ');
+          %>
+          <textarea class="form-control mb-2" name="listing[otherAmenities]" id="otherAmenities" placeholder="Add any other amenities here, separated by commas"><%= otherAmenities %></textarea>
+        </div>
       </div>
 
       <br>

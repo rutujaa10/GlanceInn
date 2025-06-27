@@ -1,4 +1,3 @@
-
 /**
  * Form validation handler using Bootstrap's validation styles
  * This script handles form validation and provides user feedback
@@ -20,7 +19,7 @@
     function initializeFormValidation() {
         try {
             const forms = document.querySelectorAll(config.formSelector);
-            
+
             if (!forms.length) {
                 console.warn('No forms found with the selector:', config.formSelector);
                 return;
@@ -37,11 +36,10 @@
 
     /**
      * Handle form submission
-     * @param {Event} event - The submit event
      */
     function handleFormSubmit(event) {
         const form = event.target;
-        
+
         if (!form.checkValidity()) {
             event.preventDefault();
             event.stopPropagation();
@@ -53,7 +51,6 @@
 
     /**
      * Handle input validation on change
-     * @param {Event} event - The input event
      */
     function handleInputValidation(event) {
         const input = event.target;
@@ -62,7 +59,6 @@
 
     /**
      * Validate a single input field
-     * @param {HTMLInputElement} input - The input element to validate
      */
     function validateInput(input) {
         const isValid = input.checkValidity();
@@ -72,7 +68,6 @@
 
     /**
      * Show validation feedback for all form fields
-     * @param {HTMLFormElement} form - The form element
      */
     function showValidationFeedback(form) {
         const inputs = form.querySelectorAll('input, select, textarea');
