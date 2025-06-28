@@ -1,5 +1,6 @@
 <% layout("/layouts/boilerplate") -%>
 
+
 <!-- Map data injection -->
 <script>
   const mapToken = "<%= process.env.MAP_TOKEN %>";
@@ -31,11 +32,12 @@
         <p class="mb-0 text-muted">
           <i class="fa-solid fa-flag me-1"></i><%= listing.country %>
         </p>
+        <hr>
+        <h5>Description</h5>
+        <p><%= listing.description %></p>
       </div>
     </div>
   </div>
-
-  <br />
 </div>
 
 <% if (currUser && listing.owner._id.equals(currUser._id)) { %>
@@ -46,6 +48,75 @@
     </form>
   </div>
 <% } %>
+<div class="col-8 offset-3 mt-4">
+  <%
+    const amenityGroups = {
+      "Bathroom": ["Hair dryer", "Cleaning products", "Shampoo", "Biotique body soap", "Hot water", "Shower gel"],
+      "Bedroom and Laundry": ["Washing machine", "Iron", "Clothes drying rack", "Wardrobe", "Chest of drawers", "Extra linens", "Hangers"],
+      "Entertainment": ["TV", "Sound system (Bluetooth & AUX)", "Ping pong table", "Pool table", "Life-size games", "Exercise equipment"],
+      "Family": ["Board games", "Children's books and toys"],
+      "Heating and Cooling": ["Air conditioning", "Ceiling fan", "Heater", "Indoor fireplace"],
+      "Home Safety": ["Smoke alarm", "Fire extinguisher", "First aid kit"],
+      "Internet and Office": ["Wifi", "Dedicated workspace"],
+      "Kitchen and Dining": ["Space for cooking", "Whirlpool refrigerator", "Mini fridge", "Freezer", "Microwave", "Dishes and cutlery", "Kettle", "Wine glasses"],
+      "Location Features": ["Lake access", "Launderette nearby", "Scenic views", "Peaceful neighborhood", "Close to local attractions", "Easy transport access"],
+      "Outdoor": ["Shared back garden (grassy area)", "Outdoor dining area", "BBQ grill"],
+      "Parking and Facilities": ["Free parking on premises", "Pool", "EV charger – Level 1 (110 volts, 3–5 miles per hour charging)"],
+      "Services": ["Luggage drop-off allowed", "Self check-in (Keypad entry)", "Housekeeping"]
+    };
+
+    const excludedCategories = ["Bathroom", "Bedroom and Laundry", "Kitchen and Dining"];
+
+    const selectedGroups = Object.entries(amenityGroups)
+      .map(([groupName, items]) => {
+        const filtered = items.filter(item => listing.amenities.includes(item));
+        return filtered.length > 0 ? { groupName, items: filtered } : null;
+      })
+      .filter(Boolean);
+  %>
+
+  <% if (selectedGroups.length > 0) { %>
+    <h4 class="mt-4">What this place offers</h4>
+    <div class="border rounded p-3 mb-3 shadow-sm" style="background-color: #fafafa;">
+      <ul class="top-amenity-list m-0">
+        <% selectedGroups.forEach(group => {
+          if (!excludedCategories.includes(group.groupName)) { %>
+            <li><%= group.items[0] %></li>
+        <% } }) %>
+      </ul>
+    </div>
+
+    <!-- Trigger Modal -->
+    <button class="btn btn-outline-dark mt-3 mb-3" data-bs-toggle="modal" data-bs-target="#allAmenitiesModal">
+      Show all amenities
+    </button>
+
+    <!-- Modal -->
+    <div class="modal fade" id="allAmenitiesModal" tabindex="-1" aria-labelledby="allAmenitiesModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">What this place offers</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <% selectedGroups.forEach(group => { %>
+              <div class="mb-4">
+                <h6 class="fw-bold"><%= group.groupName %></h6>
+                <ul class="list-group">
+                  <% group.items.forEach(amenity => { %>
+                    <li class="list-group-item"><%= amenity %></li>
+                  <% }) %>
+                </ul>
+              </div>
+            <% }) %>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% } %>
+</div>
+
 
 
 

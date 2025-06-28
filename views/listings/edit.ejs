@@ -167,7 +167,7 @@
           <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Luggage drop-off allowed" id="amenityLuggageDropOff" <%= listing.amenities && listing.amenities.includes('Luggage drop-off allowed') ? 'checked' : '' %>><label class="form-check-label" for="amenityLuggageDropOff">Luggage drop-off allowed</label></div>
           <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Self check-in (Keypad entry)" id="amenitySelfCheckIn" <%= listing.amenities && listing.amenities.includes('Self check-in (Keypad entry)') ? 'checked' : '' %>><label class="form-check-label" for="amenitySelfCheckIn">Self check-in (Keypad entry)</label></div>
           <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="listing[amenities][]" value="Housekeeping" id="amenityHousekeeping" <%= listing.amenities && listing.amenities.includes('Housekeeping') ? 'checked' : '' %>><label class="form-check-label" for="amenityHousekeeping">Housekeeping</label></div>
-          <h5>Other amenities</h5>
+          <!-- <h5>Other amenities</h5> -->
           <% 
             var mainAmenities = [
               'Hair dryer','Cleaning products','Shampoo','Biotique body soap','Hot water','Shower gel',
@@ -183,9 +183,10 @@
               'Free parking on premises','Pool','EV charger – Level 1 (110 volts, 3–5 miles per hour charging)',
               'Luggage drop-off allowed','Self check-in (Keypad entry)','Housekeeping'
             ];
-            var otherAmenities = (listing.amenities || []).filter(function(a) { return mainAmenities.indexOf(a) === -1; }).join(', ');
+            <!-- var otherAmenities = (listing.amenities || []).filter(function(a) { return mainAmenities.indexOf(a) === -1; }).join(', ');
           %>
           <textarea class="form-control mb-2" name="listing[otherAmenities]" id="otherAmenities" placeholder="Add any other amenities here, separated by commas"><%= otherAmenities %></textarea>
+        </div> -->
         </div>
       </div>
 

@@ -65,7 +65,7 @@ const listingSchema = new Schema({
       required: true,
     }
   },
-  amenities: [{ type: String }]
+  amenities: [{ type: String }],
 });
 
 // Delete associated reviews when a listing is deleted

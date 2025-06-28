@@ -35,6 +35,7 @@ module.exports.listingSchema = Joi.object({
             filename: Joi.string().allow("", null)
         }).allow(null, ""),
         amenities: Joi.array().items(Joi.string().allow('').max(100)).optional(),
+
     }).required()
 });
 
