@@ -29,6 +29,12 @@ module.exports.listingSchema = Joi.object({
             'bed-and-breakfasts',
             'campsite',
             'historical-homes'
+        
+                // 'Rooms', 'Iconic Cities', 'Mountains', 'Castles', 'Boat',
+                // 'Ski-in/out', 'Apartment', 'New', 'Woodlands', 'Lake',
+                // 'Amazing Pools', 'Cabins', 'Camping', 'Farm', 'Arctic',
+                // 'Beach', 'Countryside', 'Bed & Breakfasts', 'Campsite',
+                // 'Historical Homes' 
         ).required(),
         image: Joi.object({
             url: Joi.string().allow("", null),

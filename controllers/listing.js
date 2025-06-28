@@ -1,18 +1,19 @@
 const Listing = require("../models/listing");
 const mbxgeocoding = require('@mapbox/mapbox-sdk/services/geocoding');
 const mapToken = process.env.MAP_TOKEN;
-const geocodingClient = mbxgeocoding({ accessToken: mapToken });
+const geocodingClient = mbxgeocoding({ accessToken : mapToken });
 
-module.exports.index = async (req, res) => {
-    const { category } = req.query;
-    let query = {};
-
-    if (category) {
-        query.category = new RegExp(`^${category}$`, 'i'); // case-insensitive match
-    }
-
-    const allListings = await Listing.find(query);
-    res.render("listings/index.ejs", { allListings, category });
+module.exports.index = async (req,res) => {
+   const { category } = req.query;
+   let query = {};
+   
+   if (category) {
+       // Use case-insensitive regex for category matching
+       query.category = new RegExp(`^${category}$`, 'i');
+   }
+   
+   const allListings = await Listing.find(query);
+   res.render("listings/index.ejs", { allListings, category });
 };
 
 module.exports.search = async (req, res) => {
@@ -20,7 +21,7 @@ module.exports.search = async (req, res) => {
     if (!searchQuery) {
         return res.redirect("/listings");
     }
-
+    
     const searchRegex = new RegExp(searchQuery, 'i');
     const allListings = await Listing.find({
         $or: [
@@ -30,48 +31,62 @@ module.exports.search = async (req, res) => {
             { country: searchRegex }
         ]
     });
-
+    
     res.render("listings/index.ejs", { allListings });
 };
 
-module.exports.RenderNewForm = (req, res) => {
-    res.render("listings/new.ejs");
-};
+module.exports.RenderNewForm=(req,res)=>{
+   res.render("listings/new.ejs");
+}
 
-module.exports.showListing = async (req, res) => {
-    let { id } = req.params;
-    id = id.trim();
+module.exports.showListing =async (req,res)=>{
+   let { id } =  req.params;
+   // console.log(req.body);
+   // to remove whitespace
+   id = id.trim();
+  const listing =  await Listing.findById(id)
+ //  .populate("reviews")
+ // nested populate
+ .populate({ path:"reviews",
+   populate:{
+     path: "author",
+   },
+   })
+  .populate("owner");
+  if(!listing){
+   req.flash("error","Listing does not exists");
+   res.redirect("/listings");
+  }
+  // If owner is not populated, try to populate it
+  if (!listing.owner || !listing.owner.username) {
+    await listing.populate("owner");
+  }
+  console.log(listing);
+  res.render("listings/show.ejs",{ listing });
+}
 
-    const listing = await Listing.findById(id)
-        .populate({
-            path: "reviews",
-            populate: { path: "author" }
-        })
-        .populate("owner");
 
-    if (!listing) {
-        req.flash("error", "Listing does not exist");
-        return res.redirect("/listings");
-    }
+module.exports.createListing = async (req,res,next) => {
+   //    let{title,description,image,price,country,location}= req.body;
+   //       let listing = req.body.listing;
+   //       console.log(listing); 
+   let response = await geocodingClient.forwardGeocode({
+    query: req.body.listing.location,
+    limit: 2,
+  })
+    .send();
+    // console.log(response.body.features[0].geometry);
+    // res.send("done");
 
-    if (!listing.owner || !listing.owner.username) {
-        await listing.populate("owner");
-    }
-
-    console.log(listing);
-    res.render("listings/show.ejs", { listing });
-};
-
-module.exports.createListing = async (req, res, next) => {
-    const response = await geocodingClient.forwardGeocode({
-        query: req.body.listing.location,
-        limit: 2,
-    }).send();
-
+    let url = req.file.path;
+    let filename = req.file.filename;
+    
     const newListing = new Listing(req.body.listing);
     newListing.owner = req.user._id;
-
-    if (req.file) {
+    newListing.image = { url, filename };
+    newListing.geometry = response.body.features[0].geometry;
+    
+    if(req.file) {
         newListing.image = {
             url: req.file.path,
             filename: req.file.filename
@@ -79,37 +94,41 @@ module.exports.createListing = async (req, res, next) => {
     }
 
     newListing.geometry = response.body.features[0].geometry;
-
-    const savedListings = await newListing.save();
+   
+    let savedListings = await newListing.save();
     console.log(savedListings);
-
-    req.flash("success", "New listing created");
+    req.flash("success", "new listing created");
     res.redirect("/listings");
 };
 
-module.exports.RenderEditForm = async (req, res) => {
+module.exports.RenderEditForm =  async (req, res) => {
     let { id } = req.params;
     id = id.trim();
-
     const listing = await Listing.findById(id);
-    if (!listing) {
-        req.flash("error", "Listing does not exist");
-        return res.redirect("/listings");
-    }
+    if(!listing){
+        req.flash("error","Listing does not exists");
+        res.redirect("/listings");
+       }
 
-    let originalImageUrl = listing.image.url;
-    originalImageUrl = originalImageUrl.replace("/upload", "/upload/w_250");
+       let originalImageUrl = listing.image.url;
+       originalImageUrl = originalImageUrl.replace("/upload", "/upload/w_250")
+    res.render("listings/edit.ejs", { listing ,originalImageUrl});
+  }
 
-    res.render("listings/edit.ejs", { listing, originalImageUrl });
-};
-
-module.exports.updateListing = async (req, res) => {
+  module.exports.updateListing = async (req, res) => {
     if (!req.body.listing) {
         throw new ExpressError(400, "Send valid data for listing");
     }
 
-    let { id } = req.params;
+    const { id } = req.params;
+    const listing = await Listing.findById(id);
 
+    if (!listing) {
+        req.flash("error", "Listing not found");
+        return res.redirect("/listings");
+    }
+
+    // Normalize the category (from slug to proper label)
     const categoryMap = {
         'rooms': 'Rooms',
         'iconic-cities': 'Iconic Cities',
@@ -132,20 +151,25 @@ module.exports.updateListing = async (req, res) => {
         'campsite': 'Campsite',
         'historical-homes': 'Historical Homes'
     };
+    const updatedData = { ...req.body.listing };
 
-    if (req.body.listing.category) {
-        req.body.listing.category = categoryMap[req.body.listing.category.toLowerCase()] || req.body.listing.category;
+    // If no new file uploaded, preserve original image
+    if (!req.file) {
+        delete updatedData.image;  // Prevent overwriting existing image
     }
 
-    const listing = await Listing.findByIdAndUpdate(id, { ...req.body.listing });
+    // Apply updates (except image)
+    Object.assign(listing, updatedData);
 
+    // If new file uploaded, replace image
     if (req.file) {
         listing.image = {
             url: req.file.path,
             filename: req.file.filename
         };
-        await listing.save();
     }
+
+    await listing.save();
 
     req.flash("success", "Listing updated");
     res.redirect(`/listings/${id}`);
@@ -153,9 +177,8 @@ module.exports.updateListing = async (req, res) => {
 
 module.exports.destroyListing = async (req, res) => {
     let { id } = req.params;
-    const deletedListing = await Listing.findByIdAndDelete(id);
+    let deletedListing = await Listing.findByIdAndDelete(id);
     console.log(deletedListing);
-
-    req.flash("success", "Listing deleted");
+    req.flash("success","listing deleted");
     res.redirect("/listings");
-};
+  };
